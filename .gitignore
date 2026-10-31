@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Data (download separately, see data/README.md)
+data/*
+!data/README.md
+collision_model/cache/
+
+# Local experiment outputs (curated copies live in results/ and assets/)
+collision_model/runs/
+
+# Third-party weights (download separately, see third_party/README.md)
+third_party/dronet/*.h5
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local course reports and document previews
+reports/
+~$*.docx
+
+# Local credentials
+.env
+.env.*
+!.env.example

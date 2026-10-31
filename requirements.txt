@@ -1,0 +1,13 @@
+# PyTorch: install the build that matches your GPU first, e.g. for RTX 50-series (CUDA 12.8+):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch>=2.7
+torchvision
+numpy
+opencv-python
+scikit-learn
+scikit-image
+matplotlib
+onnx
+onnxruntime
+h5py
+joblib

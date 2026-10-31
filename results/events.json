@@ -1,0 +1,104 @@
+{
+  "resnet8_hm_s0": {
+    "episodes": 7,
+    "detected": 7,
+    "missed": 0,
+    "lags": [
+      9,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0
+    ],
+    "median_lag": 0.0,
+    "max_lag": 9,
+    "early_or_on_time": 5
+  },
+  "resnet8_hm_s1": {
+    "episodes": 7,
+    "detected": 7,
+    "missed": 0,
+    "lags": [
+      10,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0
+    ],
+    "median_lag": 0.0,
+    "max_lag": 10,
+    "early_or_on_time": 5
+  },
+  "resnet8_hm_s2": {
+    "episodes": 7,
+    "detected": 7,
+    "missed": 0,
+    "lags": [
+      7,
+      0,
+      -22,
+      0,
+      0,
+      7,
+      0
+    ],
+    "median_lag": 0.0,
+    "max_lag": 7,
+    "early_or_on_time": 5
+  },
+  "resnet8_s0": {
+    "episodes": 7,
+    "detected": 7,
+    "missed": 0,
+    "lags": [
+      15,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0
+    ],
+    "median_lag": 0.0,
+    "max_lag": 15,
+    "early_or_on_time": 5
+  },
+  "resnet8_s1": {
+    "episodes": 7,
+    "detected": 7,
+    "missed": 0,
+    "lags": [
+      7,
+      0,
+      -22,
+      0,
+      0,
+      9,
+      0
+    ],
+    "median_lag": 0.0,
+    "max_lag": 9,
+    "early_or_on_time": 5
+  },
+  "resnet8_s2": {
+    "episodes": 7,
+    "detected": 7,
+    "missed": 0,
+    "lags": [
+      11,
+      0,
+      -22,
+      0,
+      0,
+      9,
+      0
+    ],
+    "median_lag": 0.0,
+    "max_lag": 11,
+    "early_or_on_time": 5
+  }
+}
