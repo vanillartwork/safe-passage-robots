@@ -19,7 +19,7 @@ DroNet collision dataset and is distinct from the released reference weights.
 
 ## PULP-Dronet v3 and ImageNet weights
 
-The [PULP-Dronet v3 dataset](https://zenodo.org/records/13348430) is distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The repository contains experiment code and numerical results. The dataset and checkpoints trained on it are stored separately.
+The [PULP-Dronet v3 dataset](https://zenodo.org/records/13348430) is distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [collision model release](https://github.com/vanillartwork/safe-passage-robots/releases/tag/collision-v1.0.0) uses the same license for the project's fine-tuned weights, ONNX export and threshold configuration. The repository's MIT license applies to project code, and third-party materials retain their upstream terms.
 
 The ResNet-18 and MobileNetV3-Small experiments use the ImageNet-1K V1 weights provided by torchvision. The training scripts obtain those weights through torchvision. See the [torchvision model documentation](https://docs.pytorch.org/vision/stable/models.html) for attribution and usage information.
 

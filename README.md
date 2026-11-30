@@ -64,4 +64,4 @@ The sequence plots use the configured threshold. The report names this operating
 
 The experiments measure classification on recorded video. Testing whether the robot can brake in time requires measurements of camera delay, speed and stopping distance. Evaluation of the combined collision and person-detection system remains open.
 
-Project code and documentation are released under the [MIT License](LICENSE).
+The [MIT License](LICENSE) covers the project code. The [MobileNetV3-Small release](https://github.com/vanillartwork/safe-passage-robots/releases/tag/collision-v1.0.0) provides the ONNX model, PyTorch weights and matching threshold under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for noncommercial use only.
