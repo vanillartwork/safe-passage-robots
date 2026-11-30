@@ -34,6 +34,33 @@ We selected MobileNetV3-Small for the CPU prototype. On an Intel Core i9-13900HX
 
 ## Getting started
 
+### Run the collision predictor
+
+From the repository root, install the three inference dependencies and download the matching model and configuration from the [model release](https://github.com/vanillartwork/safe-passage-robots/releases/tag/collision-v1.0.0):
+
+```bash
+python -m pip install numpy opencv-python onnxruntime
+cd collision_model
+gh release download collision-v1.0.0 -p final.onnx -p config.json -D runs/final_mnv3s_fp32
+python predictor.py --input clip.mp4 --out runs/demo/clip --overlay
+```
+
+For an image folder, use `--input frames --fps 20`. Files are read in filename order. Set the frame rate to match the recording. The CLI writes one row per frame to `predictions.csv`. The `summary.json` file records the fraction of frames labelled STOP, decision changes per minute and inference latency. Pass `--overlay` to save an annotated video.
+
+To use the same predictor in a camera loop, import it from `collision_model/` and create one instance per stream:
+
+```python
+from predictor import CollisionPredictor
+
+predictor = CollisionPredictor("runs/final_mnv3s_fp32")
+result = predictor.step(frame_bgr, t=timestamp_s)
+collision_stop = result.stop
+```
+
+Pass an OpenCV BGR or grayscale 8-bit frame. The optional timestamp is in seconds. The released model issues STOP when the current frame's `logit` reaches `threshold`. In this configuration `score` equals `logit`, `prob` is its sigmoid, and `latency_ms` covers preprocessing and inference. The [temporal filter comparison](results/pulp/README.md#temporal-filter-comparison) explains why the deployed decision uses each frame directly.
+
+### Train and evaluate the models
+
 Create a virtual environment from the repository root and activate it. Install a compatible PyTorch and torchvision build using the [PyTorch instructions](https://pytorch.org/get-started/locally/), then run:
 
 ```bash

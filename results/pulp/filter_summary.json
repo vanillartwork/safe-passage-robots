@@ -1,0 +1,154 @@
+{
+  "cv_test_means": {
+    "raw": {
+      "false_proceed": 0.07442410027397324,
+      "false_stop": 0.26695338680090114,
+      "flips_per_min": 84.21361544165372,
+      "missed": 2.0833333333333335,
+      "episodes": 54.25,
+      "delay_mean_s": 0.07041049159897776,
+      "delay_p90_s": 0.20359999999999975
+    },
+    "ema": {
+      "false_proceed": 0.07054234295554002,
+      "false_stop": 0.2545605549386838,
+      "flips_per_min": 13.405544776595335,
+      "missed": 8.0,
+      "episodes": 54.25,
+      "delay_mean_s": 0.18309988155876353,
+      "delay_p90_s": 0.5417333333333334
+    },
+    "hold": {
+      "false_proceed": 0.07739070741524225,
+      "false_stop": 0.26352964630023973,
+      "flips_per_min": 12.618228965827003,
+      "missed": 8.0,
+      "episodes": 54.25,
+      "delay_mean_s": 0.16905010219184236,
+      "delay_p90_s": 0.5238833333333323
+    },
+    "hmm": {
+      "false_proceed": 0.07605274573080321,
+      "false_stop": 0.23390500411294368,
+      "flips_per_min": 47.144685868986265,
+      "missed": 4.416666666666667,
+      "episodes": 54.25,
+      "delay_mean_s": 0.1014834728816586,
+      "delay_p90_s": 0.28714166666666635
+    }
+  },
+  "decision": "raw",
+  "final_spec": "raw",
+  "final_selection_fold": {
+    "raw": {
+      "threshold": -4.479109287261963,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.23670316777473602,
+      "flips_per_min": 89.27632890515982,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.018040816326530613,
+      "delay_p90_s": 0.0
+    },
+    "ema:0.05": {
+      "threshold": -4.235277832106633,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.21978881501759875,
+      "flips_per_min": 46.64987222937096,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.025346938775510208,
+      "delay_p90_s": 0.04600000000000001
+    },
+    "ema:0.1": {
+      "threshold": -4.040562120959663,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.21186937817755183,
+      "flips_per_min": 30.229987132319643,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.037734693877551025,
+      "delay_p90_s": 0.0888000000000001
+    },
+    "ema:0.2": {
+      "threshold": -3.7098918872789364,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.1939773171685569,
+      "flips_per_min": 20.22581872881818,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.054142857142857145,
+      "delay_p90_s": 0.19660000000000005
+    },
+    "ema:0.3": {
+      "threshold": -3.6078010245487877,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.18449354712553773,
+      "flips_per_min": 16.854848940681816,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.07461224489795919,
+      "delay_p90_s": 0.21680000000000008
+    },
+    "ema:0.5": {
+      "threshold": -3.849342457771272,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.18947985921001173,
+      "flips_per_min": 12.613951465284456,
+      "episodes": 51,
+      "missed": 3,
+      "delay_mean_s": 0.09322916666666668,
+      "delay_p90_s": 0.31110000000000004
+    },
+    "hold:0.1": {
+      "threshold": -3.0049641132354736,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.23406335549472038,
+      "flips_per_min": 40.01667361400586,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.030448979591836733,
+      "delay_p90_s": 0.05540000000000011
+    },
+    "hold:0.2": {
+      "threshold": -2.283156156539917,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.23308564724286274,
+      "flips_per_min": 28.05516791416715,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.033938775510204085,
+      "delay_p90_s": 0.061600000000000196
+    },
+    "hold:0.3": {
+      "threshold": -1.6924998760223389,
+      "false_proceed": 0.0496805320119964,
+      "false_stop": 0.23386781384434885,
+      "flips_per_min": 23.923011399677417,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.037877551020408164,
+      "delay_p90_s": 0.12660000000000016
+    },
+    "hold:0.5": {
+      "threshold": -0.7102476358413696,
+      "false_proceed": 0.049941322206285,
+      "false_stop": 0.22907704341024637,
+      "flips_per_min": 18.050999510665687,
+      "episodes": 51,
+      "missed": 2,
+      "delay_mean_s": 0.06489795918367347,
+      "delay_p90_s": 0.24440000000000006
+    },
+    "hold:1.0": {
+      "threshold": 0.04732634499669075,
+      "false_proceed": 0.04915895162341899,
+      "false_stop": 0.27933124755572936,
+      "flips_per_min": 12.505210504376832,
+      "episodes": 51,
+      "missed": 3,
+      "delay_mean_s": 0.07845833333333334,
+      "delay_p90_s": 0.2599
+    }
+  }
+}

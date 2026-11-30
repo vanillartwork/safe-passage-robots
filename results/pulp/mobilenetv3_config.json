@@ -15,5 +15,8 @@
   ],
   "select_fold": 3,
   "preprocess": "gray -> resize 320x240 -> bottom-center 200x200 -> /255",
-  "license_note": "trained on PULP-Dronet v3 (CC BY-NC-SA 4.0)"
+  "license_note": "trained on PULP-Dronet v3 (CC BY-NC-SA 4.0)",
+  "filter": "raw",
+  "filter_threshold_logit": -4.479109287261963,
+  "filter_note": "causal filter on the logit (filters.TemporalFilter); STOP if filtered score >= filter_threshold_logit. Chosen by filter_eval.py."
 }

@@ -1,0 +1,297 @@
+{
+  "rows": [
+    {
+      "seed": 0,
+      "fold": 0,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.05177286742034948,
+        "false_stop": 0.3156666977698983,
+        "flips_per_min": 68.68401323161503,
+        "episodes": 62,
+        "missed": 2,
+        "delay_mean_s": 0.13606666666666667,
+        "delay_p90_s": 0.5024000000000002
+      },
+      "hold": {
+        "false_proceed": 0.03854059609455296,
+        "false_stop": 0.38443594289446675,
+        "flips_per_min": 34.58385173282024,
+        "episodes": 62,
+        "missed": 2,
+        "delay_mean_s": 0.13355,
+        "delay_p90_s": 0.5024000000000002
+      }
+    },
+    {
+      "seed": 0,
+      "fold": 1,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.15887290167865709,
+        "false_stop": 0.14167702317420863,
+        "flips_per_min": 86.02101887683469,
+        "episodes": 78,
+        "missed": 4,
+        "delay_mean_s": 0.08247297297297297,
+        "delay_p90_s": 0.30710000000000015
+      },
+      "hold": {
+        "false_proceed": 0.09292565947242204,
+        "false_stop": 0.2102492872285986,
+        "flips_per_min": 42.58634267866964,
+        "episodes": 78,
+        "missed": 4,
+        "delay_mean_s": 0.06824324324324324,
+        "delay_p90_s": 0.2710000000000001
+      }
+    },
+    {
+      "seed": 0,
+      "fold": 2,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.03539439468361749,
+        "false_stop": 0.290448343079922,
+        "flips_per_min": 89.73864025982087,
+        "episodes": 26,
+        "missed": 1,
+        "delay_mean_s": 0.03072,
+        "delay_p90_s": 0.08200000000000002
+      },
+      "hold": {
+        "false_proceed": 0.01921409997110657,
+        "false_stop": 0.3683235867446394,
+        "flips_per_min": 46.16518497120749,
+        "episodes": 26,
+        "missed": 0,
+        "delay_mean_s": 0.01769230769230769,
+        "delay_p90_s": 0.0785
+      }
+    },
+    {
+      "seed": 0,
+      "fold": 3,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.049419741817707696,
+        "false_stop": 0.27522487289792724,
+        "flips_per_min": 104.50006343222725,
+        "episodes": 51,
+        "missed": 2,
+        "delay_mean_s": 0.041428571428571426,
+        "delay_p90_s": 0.1292000000000002
+      },
+      "hold": {
+        "false_proceed": 0.02842613117746773,
+        "false_stop": 0.3744622604614783,
+        "flips_per_min": 48.824691447523456,
+        "episodes": 51,
+        "missed": 2,
+        "delay_mean_s": 0.03908163265306123,
+        "delay_p90_s": 0.0748000000000004
+      }
+    },
+    {
+      "seed": 1,
+      "fold": 0,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.0364850976361768,
+        "false_stop": 0.42819818979191937,
+        "flips_per_min": 72.55353510381869,
+        "episodes": 62,
+        "missed": 1,
+        "delay_mean_s": 0.1048360655737705,
+        "delay_p90_s": 0.347
+      },
+      "hold": {
+        "false_proceed": 0.024794450154162373,
+        "false_stop": 0.4942614537650462,
+        "flips_per_min": 34.18077653779903,
+        "episodes": 62,
+        "missed": 1,
+        "delay_mean_s": 0.10337704918032788,
+        "delay_p90_s": 0.347
+      }
+    },
+    {
+      "seed": 1,
+      "fold": 1,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.10531574740207839,
+        "false_stop": 0.1739162219460487,
+        "flips_per_min": 89.58401965871542,
+        "episodes": 78,
+        "missed": 3,
+        "delay_mean_s": 0.07026666666666666,
+        "delay_p90_s": 0.23840000000000008
+      },
+      "hold": {
+        "false_proceed": 0.06874500399680261,
+        "false_stop": 0.2533079903501718,
+        "flips_per_min": 40.29584217603203,
+        "episodes": 78,
+        "missed": 3,
+        "delay_mean_s": 0.06453333333333333,
+        "delay_p90_s": 0.23840000000000008
+      }
+    },
+    {
+      "seed": 1,
+      "fold": 2,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.03698353077145333,
+        "false_stop": 0.3098440545808967,
+        "flips_per_min": 81.3965103439711,
+        "episodes": 26,
+        "missed": 0,
+        "delay_mean_s": 0.03707692307692308,
+        "delay_p90_s": 0.1035
+      },
+      "hold": {
+        "false_proceed": 0.0221034383126264,
+        "false_stop": 0.3804093567251462,
+        "flips_per_min": 42.84453131538379,
+        "episodes": 26,
+        "missed": 0,
+        "delay_mean_s": 0.03707692307692308,
+        "delay_p90_s": 0.1035
+      }
+    },
+    {
+      "seed": 1,
+      "fold": 3,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.07302125440083451,
+        "false_stop": 0.2725850606179116,
+        "flips_per_min": 88.62388313971407,
+        "episodes": 51,
+        "missed": 2,
+        "delay_mean_s": 0.04518367346938775,
+        "delay_p90_s": 0.047200000000000006
+      },
+      "hold": {
+        "false_proceed": 0.04655104968053203,
+        "false_stop": 0.35588580367618305,
+        "flips_per_min": 43.06142051941935,
+        "episodes": 51,
+        "missed": 2,
+        "delay_mean_s": 0.020163265306122446,
+        "delay_p90_s": 0.0454
+      }
+    },
+    {
+      "seed": 2,
+      "fold": 0,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.06243576567317577,
+        "false_stop": 0.3570028926005412,
+        "flips_per_min": 80.53442396523876,
+        "episodes": 62,
+        "missed": 2,
+        "delay_mean_s": 0.09638333333333332,
+        "delay_p90_s": 0.34340000000000004
+      },
+      "hold": {
+        "false_proceed": 0.04008221993833505,
+        "false_stop": 0.42129327237099934,
+        "flips_per_min": 42.725970672248785,
+        "episodes": 62,
+        "missed": 2,
+        "delay_mean_s": 0.09301666666666666,
+        "delay_p90_s": 0.34340000000000004
+      }
+    },
+    {
+      "seed": 2,
+      "fold": 1,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.10611510791366907,
+        "false_stop": 0.20001462095182396,
+        "flips_per_min": 85.93618552488515,
+        "episodes": 78,
+        "missed": 5,
+        "delay_mean_s": 0.05178082191780822,
+        "delay_p90_s": 0.13239999999999993
+      },
+      "hold": {
+        "false_proceed": 0.07014388489208634,
+        "false_stop": 0.2590832663206375,
+        "flips_per_min": 45.810010052752205,
+        "episodes": 78,
+        "missed": 4,
+        "delay_mean_s": 0.042905405405405404,
+        "delay_p90_s": 0.09260000000000002
+      }
+    },
+    {
+      "seed": 2,
+      "fold": 2,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.06761051719156308,
+        "false_stop": 0.197270955165692,
+        "flips_per_min": 52.40153451994955,
+        "episodes": 26,
+        "missed": 1,
+        "delay_mean_s": 0.11019999999999999,
+        "delay_p90_s": 0.1194
+      },
+      "hold": {
+        "false_proceed": 0.05359722623519214,
+        "false_stop": 0.23996101364522418,
+        "flips_per_min": 29.72389979725114,
+        "episodes": 26,
+        "missed": 1,
+        "delay_mean_s": 0.1084,
+        "delay_p90_s": 0.1194
+      }
+    },
+    {
+      "seed": 2,
+      "fold": 3,
+      "T": 0.1,
+      "raw": {
+        "false_proceed": 0.10966227669839612,
+        "false_stop": 0.24159170903402424,
+        "flips_per_min": 110.58955724305423,
+        "episodes": 51,
+        "missed": 2,
+        "delay_mean_s": 0.03851020408163265,
+        "delay_p90_s": 0.09120000000000014
+      },
+      "hold": {
+        "false_proceed": 0.06871821619507101,
+        "false_stop": 0.3313453265545561,
+        "flips_per_min": 43.170161480326975,
+        "episodes": 51,
+        "missed": 2,
+        "delay_mean_s": 0.030285714285714284,
+        "delay_p90_s": 0.041000000000000016
+      }
+    }
+  ],
+  "means": {
+    "raw": {
+      "false_proceed": 0.07442410027397324,
+      "false_stop": 0.26695338680090114,
+      "flips_per_min": 84.21361544165372,
+      "missed": 2.0833333333333335,
+      "delay_mean_s": 0.07041049159897776
+    },
+    "hold": {
+      "false_proceed": 0.04782016467669644,
+      "false_stop": 0.3394182133947623,
+      "flips_per_min": 41.164390281786176,
+      "missed": 1.9166666666666667,
+      "delay_mean_s": 0.06319379507025878
+    }
+  },
+  "adopt": false
+}
