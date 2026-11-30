@@ -1,7 +1,6 @@
-# Collision experiment results
+# DroNet collision experiment results
 
-These results describe the collision branch at its current stage. They do not
-measure the planned person-detection branch or the combined STOP / PROCEED system.
+This page covers the original DroNet-only experiments. The [PULP location study](pulp/README.md) reports the joint-training comparison, the final MobileNetV3 threshold and the CPU benchmark.
 
 ## Evaluation protocol
 

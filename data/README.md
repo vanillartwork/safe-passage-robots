@@ -1,4 +1,4 @@
-# Collision dataset
+# Collision datasets
 
 The collision experiments use the outdoor bicycle dataset released with
 [DroNet](https://github.com/uzh-rpg/rpg_public_dronet#collision-data). The dataset is
@@ -65,3 +65,15 @@ official test split is unchanged. Training and evaluation must use matching
 Original image filenames are needed for the event analysis. Keep the extracted
 dataset after building the cache. See the [results documentation](../results/results.md)
 for the evaluation protocol and limitations around missing transition frames.
+
+## PULP-Dronet v3
+
+Download `Dataset_PULP_Dronet_v3.zip` from the [dataset release](https://zenodo.org/records/13348430) and extract it under `data/pulp_v3/`. Choose the archive of original full-resolution images. Each acquisition directory contains images, frame labels in `labels_partitioned.csv` and location information in `characteristics.json`. The dataset labels a collision when an obstacle is in the camera's line of sight and closer than two metres.
+
+From `collision_model/`, run:
+
+```bash
+python pulp_data.py --root ../data/pulp_v3/Dataset_PULP_Dronet_v3 --cache cache_pulp
+```
+
+Point `--root` at the extracted directory containing the acquisitions. The loader sorts frames by timestamp, applies the same image preprocessing as DroNet and records duplicate or unreadable frames for exclusion. The location-based experiments exclude unknown locations and assign each known location group to one fold. See the [experimental protocol](../results/pulp/README.md).

@@ -51,6 +51,38 @@ def augment(x: torch.Tensor, shift: float, rot_deg: float, flip: bool,
     return x
 
 
+def blur_bank(device, size: int = 15, n_angles: int = 12, lengths=(3, 5, 7, 9, 11, 13, 15)) -> torch.Tensor:
+    """Bank of normalized line kernels (random-direction motion blur), shape (N, size, size)."""
+    c = size // 2
+    ks = []
+    for L in lengths:
+        for a in np.arange(n_angles) * np.pi / n_angles:
+            k = np.zeros((size, size), np.float32)
+            for t in np.linspace(-(L - 1) / 2, (L - 1) / 2, 8 * L):
+                k[int(round(c + t * np.sin(a))), int(round(c + t * np.cos(a)))] += 1
+            ks.append(k / k.sum())
+    return torch.from_numpy(np.stack(ks)).to(device)
+
+
+def degrade_batch(x: torch.Tensor, bank: torch.Tensor, p: float) -> torch.Tensor:
+    """With probability p per image apply ONE of: motion blur, underexposure, Gaussian noise.
+
+    JPEG is deliberately excluded so that it stays an unseen degradation at test time.
+    """
+    b, dev = x.shape[0], x.device
+    kind = torch.where(torch.rand(b, device=dev) < p, torch.randint(1, 4, (b,), device=dev), 0)
+    i = (kind == 1).nonzero().squeeze(1)
+    if len(i):
+        k = bank[torch.randint(0, len(bank), (len(i),), device=dev)].unsqueeze(1)
+        r = bank.shape[-1] // 2
+        y = F.pad(x[i], (r, r, r, r), mode="reflect").transpose(0, 1)
+        x = x.index_copy(0, i, F.conv2d(y, k, groups=len(i)).transpose(0, 1))
+    dark = 0.15 + 0.65 * torch.rand(b, 1, 1, 1, device=dev)
+    x = torch.where((kind == 2).view(-1, 1, 1, 1), torch.round(x * dark * 255) / 255, x)
+    sig = 25.0 / 255 * torch.rand(b, 1, 1, 1, device=dev)
+    return torch.where((kind == 3).view(-1, 1, 1, 1), (x + sig * torch.randn_like(x)).clamp(0, 1), x)
+
+
 def hard_mining_k(epoch: int, batch: int, k_min: int = 5) -> int:
     """DroNet schedule: all samples until epoch 30, then decay towards k_min."""
     return int(round(batch - (batch - k_min) * max(0.0, 1.0 - math.exp(-(epoch - 30) / 30.0))))
@@ -79,6 +111,8 @@ def main():
     ap.add_argument("--rot", type=float, default=0.2, help="degrees (DroNet used 0.2)")
     ap.add_argument("--no-flip", action="store_true")
     ap.add_argument("--no-photometric", action="store_true")
+    ap.add_argument("--degrade-aug", type=float, default=0.0,
+                    help="probability of adding a blur / underexposure / noise degradation per image")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--holdout", type=float, default=0.15,
                     help="fraction of training experiments moved to validation (0 = official split)")
@@ -110,6 +144,7 @@ def main():
     ]
     opt = torch.optim.Adam(groups, lr=args.lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
+    bank = blur_bank(dev)
     pos_weight = torch.tensor(args.pos_weight, device=dev)
 
     history, best_auc = [], -1.0
@@ -123,6 +158,8 @@ def main():
             idx = perm[i:i + args.batch]
             x = augment(Xtr[idx].float() / 255, args.shift, args.rot,
                         not args.no_flip, not args.no_photometric)
+            if args.degrade_aug > 0:
+                x = degrade_batch(x, bank, args.degrade_aug)
             loss_each = F.binary_cross_entropy_with_logits(
                 model(x), ytr[idx], pos_weight=pos_weight, reduction="none")
             loss = torch.topk(loss_each, k).values.sum() / k if k < args.batch else loss_each.mean()

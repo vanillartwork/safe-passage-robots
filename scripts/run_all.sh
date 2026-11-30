@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce every collision-branch result in this repository.
+# Run the original DroNet collision experiments (see results/pulp/README.md for PULP).
 # Run from the repository root after downloading the data (data/README.md).
 # Optional: put the DroNet weights in third_party/dronet/ (third_party/README.md).
 set -euo pipefail

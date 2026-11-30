@@ -17,6 +17,12 @@ relicense externally downloaded data or weights; their upstream terms apply.
 The included `checkpoints/resnet8_s1.pt` was trained for this project on the
 DroNet collision dataset and is distinct from the released reference weights.
 
+## PULP-Dronet v3 and ImageNet weights
+
+The [PULP-Dronet v3 dataset](https://zenodo.org/records/13348430) is distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The repository contains experiment code and numerical results. The dataset and checkpoints trained on it are stored separately.
+
+The ResNet-18 and MobileNetV3-Small experiments use the ImageNet-1K V1 weights provided by torchvision. The training scripts obtain those weights through torchvision. See the [torchvision model documentation](https://docs.pytorch.org/vision/stable/models.html) for attribution and usage information.
+
 ## Dependencies
 
 The packages listed in `requirements.txt` are installed separately and retain

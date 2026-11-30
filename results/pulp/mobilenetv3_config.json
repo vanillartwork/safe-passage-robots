@@ -1,0 +1,19 @@
+{
+  "threshold_logit": -4.479109287261963,
+  "threshold_prob": 0.011216280450132857,
+  "threshold_logit_dronet_val": 3.209632396697998,
+  "threshold_computed_with": "onnxruntime CPU fp32 (denormals flushed), final.onnx",
+  "train_precision": "fp32 (TF32 allowed)",
+  "epoch": 6,
+  "seed": 0,
+  "arch": "mnv3s",
+  "init": "imagenet",
+  "train_folds": [
+    0,
+    1,
+    2
+  ],
+  "select_fold": 3,
+  "preprocess": "gray -> resize 320x240 -> bottom-center 200x200 -> /255",
+  "license_note": "trained on PULP-Dronet v3 (CC BY-NC-SA 4.0)"
+}

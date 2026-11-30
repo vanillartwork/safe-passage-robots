@@ -9,6 +9,8 @@ venv/
 data/*
 !data/README.md
 collision_model/cache/
+collision_model/cache_pulp/
+collision_model/logs/
 
 # Local experiment outputs (curated copies live in results/ and assets/)
 collision_model/runs/
