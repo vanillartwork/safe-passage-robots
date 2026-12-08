@@ -1,0 +1,82 @@
+{
+  "input": "..\\data\\person_final_test\\final_test",
+  "frames": 30,
+  "person_branch": true,
+  "yolo": "person_branch\\weights\\best.pt",
+  "device": "cpu",
+  "threads": 4,
+  "trapezoid": [
+    [
+      0.4,
+      0.8
+    ],
+    [
+      0.6,
+      0.8
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "stop_fraction": 0.9333333333333333,
+  "reasons": {
+    "proceed": 2,
+    "collision": 13,
+    "person": 0,
+    "both": 15
+  },
+  "latency_ms": {
+    "collision": {
+      "p50": 1.444,
+      "p95": 1.6747999999999998
+    },
+    "person": {
+      "p50": 23.397,
+      "p95": 29.8203
+    },
+    "total": {
+      "p50": 24.714
+    }
+  },
+  "latency_note": "per-branch compute only (no decoding or drawing); first 3 frames excluded",
+  "labels": {
+    "file": "..\\data\\person_final_test\\final_test\\labels.txt",
+    "matched": 30,
+    "of": 30
+  },
+  "score_collision_stop": {
+    "n": 30,
+    "accuracy": 0.6,
+    "stop_recall": 1.0,
+    "go_specificity": 0.14285714285714285,
+    "tp": 16,
+    "fn": 0,
+    "fp": 12,
+    "tn": 2
+  },
+  "score_person_stop": {
+    "n": 30,
+    "accuracy": 0.8333333333333334,
+    "stop_recall": 0.8125,
+    "go_specificity": 0.8571428571428571,
+    "tp": 13,
+    "fn": 3,
+    "fp": 2,
+    "tn": 12
+  },
+  "score_stop": {
+    "n": 30,
+    "accuracy": 0.6,
+    "stop_recall": 1.0,
+    "go_specificity": 0.14285714285714285,
+    "tp": 16,
+    "fn": 0,
+    "fp": 12,
+    "tn": 2
+  }
+}

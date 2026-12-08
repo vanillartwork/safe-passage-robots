@@ -1,0 +1,47 @@
+{
+  "input": "runs\\demo_src\\DSCN2571.mp4",
+  "frames": 216,
+  "person_branch": true,
+  "yolo": "person_branch\\weights\\best.pt",
+  "device": "cpu",
+  "threads": 4,
+  "trapezoid": [
+    [
+      0.4,
+      0.8
+    ],
+    [
+      0.6,
+      0.8
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "stop_fraction": 0.18055555555555555,
+  "reasons": {
+    "proceed": 177,
+    "collision": 6,
+    "person": 0,
+    "both": 33
+  },
+  "latency_ms": {
+    "collision": {
+      "p50": 2.697,
+      "p95": 3.048
+    },
+    "person": {
+      "p50": 45.444,
+      "p95": 48.7474
+    },
+    "total": {
+      "p50": 48.18
+    }
+  },
+  "latency_note": "per-branch compute only (no decoding or drawing); first 3 frames excluded"
+}

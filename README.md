@@ -1,6 +1,12 @@
 # Safe Passage for Robots
 
-Safe Passage for Robots studies whether a forward-facing camera can warn a mobile robot about an obstacle in its path. The collision model takes one grayscale frame, scores the risk and issues **STOP** when the score reaches a threshold selected on validation footage. A separate person-in-path detector is part of the team project. The results here cover the collision branch.
+Safe Passage for Robots uses a forward-facing camera to decide whether a mobile robot should stop. MobileNetV3-Small scores collision risk from a grayscale crop. YOLO11n detects people in the full colour frame. The system issues **STOP** when the collision score reaches its threshold or a person's bounding box intersects the path polygon. It evaluates each frame independently.
+
+[Watch the 49-second demo](https://github.com/vanillartwork/safe-passage-robots/releases/download/fused-v1.0.0/demo_fused.mp4) · [Run the macOS demo](live_demo/README_mac.md) · [Download the models](https://github.com/vanillartwork/safe-passage-robots/releases/tag/fused-v1.0.0)
+
+## Fusion results
+
+On 30 COCO photographs labelled by the team, the system stopped on all 16 STOP examples and on 12 of the 14 GO examples. The person branch alone correctly classified 25 of 30 images. Combining the branches produced the same decisions as the collision branch on this set. On eight recorded DroNet sequences, the person branch added 252 stops across 1,576 frames. The video summaries count decisions and do not measure whether those additional stops were warranted. [Per-run results and evaluation details](results/fused/)
 
 ## Collision prediction
 
@@ -33,6 +39,20 @@ False-proceed counts missed stops among collision-labelled frames. False-stop co
 We selected MobileNetV3-Small for the CPU prototype. On an Intel Core i9-13900HX, the final model took a median **1.00 ms** per frame with four ONNX Runtime threads, including preprocessing a synthetic 960 × 720 BGR frame. The timing ends at the collision score. Camera capture, person detection and robot control remain outside the measurement.
 
 ## Getting started
+
+### Run both branches
+
+For a camera on macOS, follow the [standalone demo instructions](live_demo/README_mac.md). For labelled evaluation or annotated video with the PyTorch person detector, run the following commands from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+gh release download collision-v1.0.0 -p final.onnx -p config.json -D collision_model/runs/final_mnv3s_fp32
+gh release download fused-v1.0.0 -p best.pt -D person_detector
+cd collision_model
+python safe_passage.py --input clip.mp4 --yolo ../person_detector/best.pt --out runs/fused/clip --overlay
+```
+
+The command writes per-frame decisions to `decisions.csv`, a run summary to `summary.json` and an annotated video to `overlay.mp4`. For photographs, first [restore the test images](final_test/) and use `--input ../final_test --labels ../final_test/labels.txt`. For a webcam, run `python live_demo.py` from the same directory. To rebuild the presentation video, generate overlays for GOPR0382, DSCN2571 and GOPR0386 under `runs/fused/dronet_<sequence>/`, then run `python make_demo_video.py` with FFmpeg available on your path.
 
 ### Run the collision predictor
 
@@ -89,6 +109,6 @@ The sequence plots use the configured threshold. The report names this operating
 - [PULP experiments](results/pulp/README.md) cover held-out locations, pretrained backbones, adaptation of batch normalization statistics, final threshold calibration and latency. The guide includes commands for training local weights.
 - [Data and splits](data/README.md) describes both datasets. The [third-party notices](THIRD_PARTY_NOTICES.md) identify external data, models and licenses.
 
-The experiments measure classification on recorded video. Testing whether the robot can brake in time requires measurements of camera delay, speed and stopping distance. Evaluation of the combined collision and person-detection system remains open.
+The experiments measure classification on recorded video. Testing whether the robot can brake in time requires measurements of camera delay, speed and stopping distance.
 
-The [MIT License](LICENSE) covers the project code. The [MobileNetV3-Small release](https://github.com/vanillartwork/safe-passage-robots/releases/tag/collision-v1.0.0) provides the ONNX model, PyTorch weights and matching threshold under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for noncommercial use only.
+The [MIT License](LICENSE) covers the project's own code. The collision weights and configuration are distributed under CC BY-NC-SA 4.0 for noncommercial use. The YOLO11n checkpoint and its ONNX exports are distributed under AGPL-3.0. Third-party software, photographs and footage retain their respective terms. [Licenses and credits](THIRD_PARTY_NOTICES.md)

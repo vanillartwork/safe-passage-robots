@@ -32,3 +32,11 @@ reports/
 .env
 .env.*
 !.env.example
+
+# Downloadable models, evaluation photos and demo media
+person_detector/*.pt
+live_demo/models/
+live_demo/recordings/
+final_test/*.jpg
+*.onnx
+*.mp4

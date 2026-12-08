@@ -1,0 +1,47 @@
+{
+  "input": "runs\\demo_src\\GOPR0265.mp4",
+  "frames": 52,
+  "person_branch": true,
+  "yolo": "person_branch\\weights\\best.pt",
+  "device": "cpu",
+  "threads": 4,
+  "trapezoid": [
+    [
+      0.4,
+      0.8
+    ],
+    [
+      0.6,
+      0.8
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "stop_fraction": 1.0,
+  "reasons": {
+    "proceed": 0,
+    "collision": 38,
+    "person": 0,
+    "both": 14
+  },
+  "latency_ms": {
+    "collision": {
+      "p50": 2.7,
+      "p95": 3.0086
+    },
+    "person": {
+      "p50": 45.18,
+      "p95": 47.505
+    },
+    "total": {
+      "p50": 47.744
+    }
+  },
+  "latency_note": "per-branch compute only (no decoding or drawing); first 3 frames excluded"
+}
